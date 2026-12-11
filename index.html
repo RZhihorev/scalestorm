@@ -1521,6 +1521,133 @@
                         </aside>
                     </div>
                 </div>
+
+                <div
+                    class="calculator-block cps-block"
+                    id="cps-block"
+                >
+                    <h2>Расчёт Child-Pugh Score (только печёночно-клеточный рак)</h2>
+
+                    <fieldset>
+                        <legend>Лабораторные показатели</legend>
+
+                        <div class="compact-field">
+                            <label for="albumin">Альбумин плазмы (г/л):</label>
+                            <input
+                                type="number"
+                                id="albumin"
+                                name="albumin"
+                                step="1"
+                                min="0"
+                                max="100"
+                            >
+                        </div>
+
+                        <div class="compact-field">
+                            <label for="bilirubin">Билирубин общий (мкмоль/л):</label>
+                            <input
+                                type="number"
+                                id="bilirubin"
+                                name="bilirubin"
+                                step="1"
+                                min="0"
+                                max="1000"
+                            >
+                        </div>
+
+                        <div class="compact-field">
+                            <label for="prothrombin">Увеличение протромбинового времени (+сек):</label>
+                            <input
+                                type="number"
+                                id="prothrombin"
+                                name="prothrombin"
+                                step="1"
+                                min="0"
+                                max="100"
+                            >
+                        </div>
+
+                        <div class="compact-field">
+                            <label for="inr">МНО:</label>
+                            <input
+                                type="number"
+                                id="inr"
+                                name="inr"
+                                step="1"
+                                min="0"
+                                max="100"
+                            >
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="cps-ascites">
+                        <legend>Асцит</legend>
+
+                        <label>
+                            <input
+                                type="radio"
+                                id="cps-ascites-no"
+                                name="cps-ascites"
+                                value="0"
+                            >
+                            Нет
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                id="cps-ascites-little"
+                                name="cps-ascites"
+                                value="1"
+                            >
+                            Незначительный
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                id="cps-ascites-intermediate"
+                                name="cps-ascites"
+                                value="2"
+                            >
+                            Умеренный
+                        </label>
+                    </fieldset>
+
+                    <fieldset class="cps-encephalopathy">
+                        <legend>Энцефалопатия</legend>
+
+                        <label>
+                            <input
+                                type="radio"
+                                id="cps-encephalopathy-no"
+                                name="cps-encephalopathy"
+                                value="0"
+                            >
+                            Нет
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                id="cps-encephalopathy-little"
+                                name="cps-encephalopathy"
+                                value="1"
+                            >
+                            I-II степень (компенсируется медикаментозно)
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                id="cps-encephalopathy-intermediate"
+                                name="cps-encephalopathy"
+                                value="2"
+                            >
+                            III-IV степень (или рефрактерная)
+                        </label>
+                    </fieldset>
+                </div>
                 
                 <aside class="results-disclaimer" aria-label="Ограничения применения">
                     <p>
