@@ -26,9 +26,9 @@ export function readForm() {
         male: flag('male'),
         female: flag('female'),
 
-        cpsBilirubin: numberValue('cps-bilirubin'),
-        cpsAlbumin: numberValue('cps-albumin'),
-        cpsInr: numberValue('cps-inr'),
+        cpsBilirubin: numberValue('bilirubin'),
+        cpsAlbumin: numberValue('albumin'),
+        cpsInr: numberValue('inr'),
 
         flag,
         radio: getRadioNumber
