@@ -19,7 +19,7 @@ export function calculateCps(f) {
         { points: albuminPoints(f.cpsAlbumin),
           line: `Альбумин: ${f.cpsAlbumin} г/л` },
         { points: bilirubinPoints(f.cpsBilirubin),
-          line: `Билирубин: ${f.cpsBilirubin} мкмоль/л` },
+          line: `Билирубин общий: ${f.cpsBilirubin} мкмоль/л` },
         { points: inrPoints(f.cpsInr),
           line: `МНО: ${f.cpsInr}` },
         { points: ascites,

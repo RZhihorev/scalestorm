@@ -34,13 +34,26 @@ export function buildReportLines(f, r) {
         lines.push('Пол: женский');
     }
 
-    lines.push(
-        '',
-        'Лабораторные показатели',
+    const labLines = [
         'Гемоглобин: ' + f.hemoglobin + ' г/л',
         'Лейкоциты: ' + f.leukocytes + ' x 10^9/л',
         'Тромбоциты: ' + f.platelets + ' x 10^9/л',
-        'Креатинин: ' + f.creatinine + ' мкмоль/л',
+        'Креатинин: ' + f.creatinine + ' мкмоль/л'
+    ];
+
+    // Показатели функции печени — только если включена оценка Child-Pugh
+    if (f.isHcc) {
+        labLines.push(
+            'Альбумин: ' + f.cpsAlbumin + ' г/л',
+            'Билирубин: ' + f.cpsBilirubin + ' мкмоль/л',
+            'МНО: ' + f.cpsInr
+        );
+    }
+
+    lines.push(
+        '',
+        'Лабораторные показатели',
+        ...labLines,
         '',
         'Расчётные показатели',
         'Индекс массы тела: ' + r.body.bmi + ' кг/м.кв. (' + r.body.bmiLabel + ')',
