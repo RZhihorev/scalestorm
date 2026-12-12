@@ -1,7 +1,7 @@
 // Точка входа: подключает обработчики. Порядок подписок сохранён из прежнего script.js.
 import {
     demoModeCheckbox, gokModeCheckbox, palliativeScenarioCheckbox, ageInput,
-    male, female, hemoglobinInput, plateletsInput, specialScaleRadios,
+    male, female, hemoglobinInput, plateletsInput, imdcModeCheckbox, liverModeCheckbox,
     startButton, copyButton
 } from './dom.js';
 import { demoModeSwitch, handleQuickFillHotkey } from './ui/demo.js';
@@ -35,9 +35,9 @@ document.querySelectorAll('input[name="pps-total"]').forEach((radio) => {
     radio.addEventListener('change', imdcPreset);
 });
 
-// Специальные шкалы: IMDC (почечно-клеточный) / Child-Pugh (печёночно-клеточный)
-specialScaleRadios.forEach((radio) => {
-    radio.addEventListener('change', updateSpecialScales);
+// Дополнительные шкалы: IMDC и оценка функции печени (Child-Pugh)
+[imdcModeCheckbox, liverModeCheckbox].forEach((checkbox) => {
+    checkbox.addEventListener('change', updateSpecialScales);
 });
 updateSpecialScales();
 

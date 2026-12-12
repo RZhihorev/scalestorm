@@ -1,4 +1,7 @@
-import { gokModeCheckbox, palliativeScenarioCheckbox, getSpecialScale } from '../dom.js';
+import {
+    gokModeCheckbox, palliativeScenarioCheckbox,
+    imdcModeCheckbox, liverModeCheckbox
+} from '../dom.js';
 import { getRadioNumber } from '../utils/radio.js';
 
 // Единственное место, где расчёт читает DOM.
@@ -11,9 +14,8 @@ export function readForm() {
     return {
         gokMode: gokModeCheckbox.checked,
         isPalliativeScenario: palliativeScenarioCheckbox.checked,
-        specialScale,
-        isImdc: specialScale === 'imdc',
-        isHcc: specialScale === 'hcc',
+        isImdc: imdcModeCheckbox.checked,
+        isHcc: liverModeCheckbox.checked,
 
         age: numberValue('age'),
         height: numberValue('height'),

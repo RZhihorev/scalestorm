@@ -1,4 +1,4 @@
-import { getSpecialScale } from "../dom.js";
+import { liverModeCheckbox } from "../dom.js";
 
 // Проверка заполненности обязательных полей перед расчётом.
 
@@ -102,7 +102,7 @@ export function validateRequiredFields() {
         findMissingNumberField('platelets', 'Тромбоциты'),
         findMissingNumberField('creatinine', 'Креатинин'),
 
-        ...(getSpecialScale() === 'hcc' ? [
+        ...(liverModeCheckbox.checked ? [
             findMissingNumberField('bilirubin', 'Child-Pugh: билирубин'),
             findMissingNumberField('albumin', 'Child-Pugh: альбумин'),
             findMissingNumberField('inr', 'Child-Pugh: МНО')

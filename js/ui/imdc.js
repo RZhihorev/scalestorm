@@ -1,5 +1,6 @@
 import {
-    hemoglobinInput, plateletsInput, imdcBlock, cpsBlock, getSpecialScale
+    hemoglobinInput, plateletsInput, imdcBlock, cpsBlock,
+    imdcModeCheckbox, liverModeCheckbox
 } from '../dom.js';
 
 // Автоматическая отметка и блокировка чекбоксов IMDC.
@@ -38,17 +39,15 @@ export function imdcPreset() {
     );
 }
 
-// Видимость блоков специальных шкал по выбранной радиокнопке.
+// Видимость блоков IMDC и Child-Pugh по чекбоксам настроек.
 export function updateSpecialScales() {
-    const scale = getSpecialScale();
-
-    imdcBlock.hidden = scale !== 'imdc';
-    cpsBlock.hidden = scale !== 'hcc';
+    imdcBlock.hidden = !imdcModeCheckbox.checked;
+    cpsBlock.hidden = !liverModeCheckbox.checked;
 
     imdcPreset();
 
     // Предустановки для почечно-клеточного рака
-    if (scale === 'imdc') {
+    if (imdcModeCheckbox.checked) {
         document.getElementById('khorana-rbt-high-risk').checked = true;
         document.getElementById('carg-gi-gu-cancer').checked = true;
     }

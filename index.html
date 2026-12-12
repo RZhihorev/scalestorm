@@ -85,61 +85,35 @@
                 <div class="settings-layout">
                     <div class="settings-block">
                         <label>
-                            <input
-                                type="checkbox"
-                                id="palliative-scenario"
-                                name="palliative-scenario"
-                                checked
-                            >
+                            <input type="checkbox" id="palliative-scenario" name="palliative-scenario" checked>
                             Радикальное лечение невозможно (на текущем этапе и/или в будущем)
                         </label>
 
                         <label>
-                            <input
-                                type="checkbox"
-                                id="gok-mode"
-                                name="gok-mode"
-                            >
+                            <input type="checkbox" id="gok-mode" name="gok-mode">
                             GOK MODE (принудительный расчёт всех шкал для ГОК)
                         </label>
 
                         <label>
-                            <input
-                                type="checkbox"
-                                id="cardio-mode"
-                                disabled
-                            >
-                            CARDIO MODE (в разработке)
-                        </label>
-
-                        <label>
-                            <input
-                                type="checkbox"
-                                id="demo-mode"
-                                aria-describedby="demo-mode-note"
-                            >
+                            <input type="checkbox" id="demo-mode" name="demo-mode" aria-describedby="demo-mode-note">
                             Режим демонстрации (не для клинического использования)
                         </label>
                     </div>
 
                     <div class="settings-block">
-                        <legend>
-                            <b>Специальные шкалы</b>
-                        </legend>
-
                         <label>
-                            <input type="radio" name="special-scale" value="none" checked>
-                            Специальные шкалы не нужны
+                            <input type="checkbox" id="imdc-mode" name="imdc-mode">
+                            IMDC (почечно-клеточный рак)
                         </label>
 
                         <label>
-                            <input type="radio" name="special-scale" value="imdc">
-                            Почечно-клеточный рак (нужен расчёт IMDC)
+                            <input type="checkbox" id="cardio-mode" name="cardio-mode" disabled>
+                            CARDIO MODE (в разработке)
                         </label>
 
                         <label>
-                            <input type="radio" name="special-scale" value="hcc">
-                            Печёночно-клеточный рак (нужен расчёт Child-Pugh)
+                            <input type="checkbox" id="liver-mode" name="liver-mode">
+                            Оценка функции печени (Child-Pugh)
                         </label>
                     </div>
                 </div>

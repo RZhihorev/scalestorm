@@ -13,16 +13,9 @@ export const ppiBlock = document.getElementById('ppi-block');
 export const imdcBlock = document.getElementById('imdc-block');
 export const cpsBlock = document.getElementById('cps-block');
 
-export const specialScaleRadios = document.querySelectorAll(
-    'input[name="special-scale"]'
-);
-
-// Выбранная специальная шкала: 'none' | 'imdc' | 'hcc'
-export function getSpecialScale() {
-    return document.querySelector(
-        'input[name="special-scale"]:checked'
-    )?.value ?? 'none';
-};
+export const imdcModeCheckbox = document.getElementById('imdc-mode');
+export const cardioModeCheckbox = document.getElementById('cardio-mode');
+export const liverModeCheckbox = document.getElementById('liver-mode');
 
 export const startButton = document.getElementById('main-button');
 export const copyButton = document.getElementById('copy-button');
