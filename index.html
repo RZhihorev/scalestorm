@@ -97,17 +97,6 @@
                         <label>
                             <input
                                 type="checkbox"
-                                id="imdc-activator"
-                                name="imdc-activator"
-                            >
-                            Почечно-клеточный рак (нужен расчёт IMDC)
-                        </label>
-                    </div>
-
-                    <div class="settings-block">
-                        <label>
-                            <input
-                                type="checkbox"
                                 id="gok-mode"
                                 name="gok-mode"
                             >
@@ -117,10 +106,40 @@
                         <label>
                             <input
                                 type="checkbox"
+                                id="cardio-mode"
+                                disabled
+                            >
+                            CARDIO MODE (в разработке)
+                        </label>
+
+                        <label>
+                            <input
+                                type="checkbox"
                                 id="demo-mode"
                                 aria-describedby="demo-mode-note"
                             >
                             Режим демонстрации (не для клинического использования)
+                        </label>
+                    </div>
+
+                    <div class="settings-block">
+                        <legend>
+                            <b>Специальные шкалы</b>
+                        </legend>
+
+                        <label>
+                            <input type="radio" name="special-scale" value="none" checked>
+                            Специальные шкалы не нужны
+                        </label>
+
+                        <label>
+                            <input type="radio" name="special-scale" value="imdc">
+                            Почечно-клеточный рак (нужен расчёт IMDC)
+                        </label>
+
+                        <label>
+                            <input type="radio" name="special-scale" value="hcc">
+                            Печёночно-клеточный рак (нужен расчёт Child-Pugh)
                         </label>
                     </div>
                 </div>
