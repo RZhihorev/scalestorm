@@ -1,5 +1,5 @@
 import {
-    demoModeCheckbox, imdcCheckbox, ageInput, male, female, heightInput, weightInput,
+    demoModeCheckbox, getSpecialScale, ageInput, male, female, heightInput, weightInput,
     hemoglobinInput, erythropoetinCheckbox, leukocytesInput, plateletsInput, creatinineInput
 } from '../dom.js';
 import { updateBlocksVisibility } from './visibility.js';
@@ -36,7 +36,7 @@ export function demoModeSwitch() {
     const khoranaHighRisk = document.getElementById("khorana-rbt-high-risk");
 
     // Учтён предварительный выбор IMDC
-    if (!imdcCheckbox.checked) {
+    if (getSpecialScale() !== 'imdc') {
         khoranaLowRisk.checked = demoMode;
     } else {
         khoranaHighRisk.checked = true;

@@ -1,4 +1,6 @@
-import { hemoglobinInput, plateletsInput, imdcCheckbox, imdcBlock } from '../dom.js';
+import {
+    hemoglobinInput, plateletsInput, imdcBlock, cpsBlock, getSpecialScale
+} from '../dom.js';
 
 // Автоматическая отметка и блокировка чекбоксов IMDC.
 export function imdcPreset() {
@@ -6,12 +8,10 @@ export function imdcPreset() {
         'input[name="pps-total"]:checked'
     );
 
-    // Если PPS не выбран, используем NaN, не прерывая функцию.
     const ppsTotal = ppsSelected
         ? Number(ppsSelected.value)
         : NaN;
 
-    // Для пустых числовых полей valueAsNumber возвращает NaN.
     const hemoglobin = hemoglobinInput.valueAsNumber;
     const platelets = plateletsInput.valueAsNumber;
 
@@ -38,11 +38,18 @@ export function imdcPreset() {
     );
 }
 
-// Скрытие/показ IMDC блока в зависимости от потребности
-export function toggleImdcBlock() {
-    imdcBlock.hidden = !imdcCheckbox.checked;
+// Видимость блоков специальных шкал по выбранной радиокнопке.
+export function updateSpecialScales() {
+    const scale = getSpecialScale();
+
+    imdcBlock.hidden = scale !== 'imdc';
+    cpsBlock.hidden = scale !== 'hcc';
+
     imdcPreset();
 
-    document.getElementById("khorana-rbt-high-risk").checked = true;
-    document.getElementById("carg-gi-gu-cancer").checked = true;
+    // Предустановки для почечно-клеточного рака
+    if (scale === 'imdc') {
+        document.getElementById('khorana-rbt-high-risk').checked = true;
+        document.getElementById('carg-gi-gu-cancer').checked = true;
+    }
 }

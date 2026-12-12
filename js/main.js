@@ -1,14 +1,14 @@
 // Точка входа: подключает обработчики. Порядок подписок сохранён из прежнего script.js.
 import {
     demoModeCheckbox, gokModeCheckbox, palliativeScenarioCheckbox, ageInput,
-    male, female, hemoglobinInput, plateletsInput, imdcCheckbox,
+    male, female, hemoglobinInput, plateletsInput, specialScaleRadios,
     startButton, copyButton
 } from './dom.js';
 import { demoModeSwitch, handleQuickFillHotkey } from './ui/demo.js';
 import { updateBlocksVisibility } from './ui/visibility.js';
 import { initPpsBestFit } from './ui/ppsBestFit.js';
 import { capriniFemalePointsManager } from './ui/capriniSex.js';
-import { imdcPreset, toggleImdcBlock } from './ui/imdc.js';
+import { imdcPreset, updateSpecialScales } from './ui/imdc.js';
 import { showCalculationTest } from './report/showReport.js';
 import { copyOutput } from './report/copy.js';
 import { initAppInfo } from './appInfo.js';
@@ -35,7 +35,11 @@ document.querySelectorAll('input[name="pps-total"]').forEach((radio) => {
     radio.addEventListener('change', imdcPreset);
 });
 
-imdcCheckbox.addEventListener('change', toggleImdcBlock);
+// Специальные шкалы: IMDC (почечно-клеточный) / Child-Pugh (печёночно-клеточный)
+specialScaleRadios.forEach((radio) => {
+    radio.addEventListener('change', updateSpecialScales);
+});
+updateSpecialScales();
 
 if (startButton) {
     startButton.addEventListener('click', showCalculationTest);

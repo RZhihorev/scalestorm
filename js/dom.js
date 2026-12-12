@@ -10,8 +10,19 @@ export const palliativeScenarioCheckbox = document.getElementById('palliative-sc
 export const ppsBlock = document.getElementById('pps-block');
 export const ppiBlock = document.getElementById('ppi-block');
 
-export const imdcCheckbox = document.getElementById('imdc-activator');
 export const imdcBlock = document.getElementById('imdc-block');
+export const cpsBlock = document.getElementById('cps-block');
+
+export const specialScaleRadios = document.querySelectorAll(
+    'input[name="special-scale"]'
+);
+
+// Выбранная специальная шкала: 'none' | 'imdc' | 'hcc'
+export function getSpecialScale() {
+    return document.querySelector(
+        'input[name="special-scale"]:checked'
+    )?.value ?? 'none';
+};
 
 export const startButton = document.getElementById('main-button');
 export const copyButton = document.getElementById('copy-button');
