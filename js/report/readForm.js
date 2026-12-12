@@ -9,7 +9,6 @@ import { getRadioNumber } from '../utils/radio.js';
 export function readForm() {
     const numberValue = (id) => document.getElementById(id).valueAsNumber;
     const flag = (id) => document.getElementById(id).checked;
-    const specialScale = getSpecialScale();
 
     return {
         gokMode: gokModeCheckbox.checked,
