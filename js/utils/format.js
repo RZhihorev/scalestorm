@@ -24,3 +24,15 @@ export function getAgeWord(age) {
 }
 
 export const sumScores = (items) => items.reduce((sum, item) => sum + item.score, 0);
+
+// Баллы для Child-Pugh
+export function getPointsWord(n) {
+    const abs = Math.abs(n);
+    const lastTwo = abs % 100;
+    const last = abs % 10;
+
+    if (lastTwo >= 11 && lastTwo <= 14) return 'баллов';
+    if (last === 1) return 'балл';
+    if (last >= 2 && last <= 4) return 'балла';
+    return 'баллов';
+}
