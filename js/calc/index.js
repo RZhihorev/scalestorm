@@ -7,6 +7,7 @@ import { calculatePpi } from './ppi.js';
 import { calculateKhorana } from './khorana.js';
 import { calculateCaprini } from './caprini.js';
 import { calculateImdc } from './imdc.js';
+import { calculateCps } from './cps.js';
 
 export function calculateAll(f) {
     const ageWord = getAgeWord(f.age);
@@ -22,6 +23,7 @@ export function calculateAll(f) {
         ppi: calculatePpi(f, pps.total),
         khorana: calculateKhorana(f, body),
         caprini: calculateCaprini(f, body),
-        imdc: calculateImdc(f)
+        imdc: calculateImdc(f),
+        cps: calculateCps(f)
     };
 }

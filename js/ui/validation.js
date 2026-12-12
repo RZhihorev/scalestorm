@@ -1,3 +1,5 @@
+import { getSpecialScale } from "../dom.js";
+
 // Проверка заполненности обязательных полей перед расчётом.
 
 const RADIO_GROUP_LABELS = {
@@ -22,7 +24,10 @@ const RADIO_GROUP_LABELS = {
     'ppi-dyspnoea': 'PPI: одышка',
     'ppi-delirium': 'PPI: делирий',
 
-    'khorana-site': 'Khorana: локализация опухоли'
+    'khorana-site': 'Khorana: локализация опухоли',
+
+    'cps-ascites': 'Child-Pugh: асцит',
+    'cps-encephalopathy': 'Child-Pugh: энцефалопатия'
 };
 
 // Проверяем скрытие самого элемента и любого его родителя.
@@ -96,6 +101,12 @@ export function validateRequiredFields() {
         findMissingNumberField('leukocytes', 'Лейкоциты'),
         findMissingNumberField('platelets', 'Тромбоциты'),
         findMissingNumberField('creatinine', 'Креатинин'),
+
+        ...(getSpecialScale() === 'hcc' ? [
+            findMissingNumberField('cps-bilirubin', 'Child-Pugh: билирубин'),
+            findMissingNumberField('cps-albumin', 'Child-Pugh: альбумин'),
+            findMissingNumberField('cps-inr', 'Child-Pugh: МНО')
+        ] : []),
 
         ...findMissingRadioGroups()
     ].filter(Boolean);

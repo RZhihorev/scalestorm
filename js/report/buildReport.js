@@ -9,7 +9,8 @@ export function buildBriefReport(f, r) {
         'Баллы PPI: ' + r.ppi.total + '\n' +
         'Баллы Khorana: ' + r.khorana.total + '\n' +
         'Баллы Caprini: ' + r.caprini.total + '\n' +
-        'Баллы IMDC: ' + (f.isImdc ? r.imdc.total : 'не применимо')
+        'Баллы IMDC: ' + (f.isImdc ? r.imdc.total : 'не применимо') + '\n' +
+        'Child-Pugh: ' + (f.isHcc ? r.cps.total + ' (класс ' + r.cps.letter + ')' : 'не применимо')
     );
 }
 
@@ -147,6 +148,18 @@ export function buildReportLines(f, r) {
         );
     } else {
         lines.push('Не применимо (не почечно-клеточный рак)');
+    }
+
+    // Child-Pugh
+    lines.push('');
+    if (f.isHcc) {
+        lines.push('ШКАЛА CHILD-PUGH - ОЦЕНКА ТЯЖЕСТИ ЦИРРОЗА ПЕЧЕНИ И ФУНКЦИОНАЛЬНОГО РЕЗЕРВА ПЕЧЕНИ');
+        lines.push(
+            ...r.cps.lines,
+            '',
+            'Сумма баллов Child-Pugh: ' + r.cps.total,
+            'Класс по Child-Pugh: ' + r.cps.category
+        );
     }
 
     return lines;
