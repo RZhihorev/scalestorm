@@ -103,9 +103,9 @@ export function validateRequiredFields() {
         findMissingNumberField('creatinine', 'Креатинин'),
 
         ...(getSpecialScale() === 'hcc' ? [
-            findMissingNumberField('cps-bilirubin', 'Child-Pugh: билирубин'),
-            findMissingNumberField('cps-albumin', 'Child-Pugh: альбумин'),
-            findMissingNumberField('cps-inr', 'Child-Pugh: МНО')
+            findMissingNumberField('bilirubin', 'Child-Pugh: билирубин'),
+            findMissingNumberField('albumin', 'Child-Pugh: альбумин'),
+            findMissingNumberField('inr', 'Child-Pugh: МНО')
         ] : []),
 
         ...findMissingRadioGroups()
