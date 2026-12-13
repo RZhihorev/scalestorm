@@ -10,7 +10,8 @@ export function buildBriefReport(f, r) {
         'Баллы Khorana: ' + r.khorana.total + '\n' +
         'Баллы Caprini: ' + r.caprini.total + '\n' +
         'Баллы IMDC: ' + (f.isImdc ? r.imdc.total : 'не применимо') + '\n' +
-        'Child-Pugh: ' + (f.isHcc ? r.cps.total + ' (класс ' + r.cps.letter + ')' : 'не применимо')
+        'Child-Pugh: ' + (f.isHcc ? r.cps.total + ' (класс ' + r.cps.letter + ')' : 'не применимо') + '\n' +
+        'ALBI: ' + (f.isHcc && r.albi ? r.albi.scoreText + ' (grade ' + r.albi.grade + ')' : 'не применимо')
     );
 }
 
@@ -172,6 +173,18 @@ export function buildReportLines(f, r) {
             '',
             'Сумма баллов Child-Pugh: ' + r.cps.total,
             'Класс по Child-Pugh: ' + r.cps.category
+        );
+    }
+
+    // ALBI
+    if (f.isHcc) {
+        lines.push('');
+        lines.push('ШКАЛА ALBI - ОЦЕНКА ФУНКЦИИ ПЕЧЕНИ (АЛЬБУМИН-БИЛИРУБИН)');
+        lines.push(
+            ...r.albi.lines,
+            '',
+            'Индекс ALBI: ' + r.albi.scoreText,
+            'Градация (Johnson P. J. et al., 2015; Hiraoka A. et al., 2017): ' + r.albi.category
         );
     }
 

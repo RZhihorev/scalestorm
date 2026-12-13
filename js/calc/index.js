@@ -8,6 +8,7 @@ import { calculateKhorana } from './khorana.js';
 import { calculateCaprini } from './caprini.js';
 import { calculateImdc } from './imdc.js';
 import { calculateCps } from './cps.js';
+import { calculateAlbi } from './albi.js';
 
 export function calculateAll(f) {
     const ageWord = getAgeWord(f.age);
@@ -24,6 +25,7 @@ export function calculateAll(f) {
         khorana: calculateKhorana(f, body),
         caprini: calculateCaprini(f, body),
         imdc: calculateImdc(f),
-        cps: calculateCps(f)
+        cps: calculateCps(f),
+        albi: calculateAlbi(f)
     };
 }
