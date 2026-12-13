@@ -10,6 +10,8 @@ const formatG8 = (g8) =>
         : 'скрининг отрицательный') +
     ')';
 
+    const formatCpsSurvival = (s) =>
+    `выживаемость: 1 год — ${s.year1}%, 2 года — ${s.year2}%`;
 
 export function buildBriefReport(f, r) {
     const hcc = Boolean(f.isHcc);
@@ -23,7 +25,9 @@ export function buildBriefReport(f, r) {
         ['Баллы Khorana', `${r.khorana.total} (${r.khorana.riskGroup})`],
         ['Баллы Caprini', `${r.caprini.total} (${r.caprini.riskGroup})`],
         ['Баллы IMDC', f.isImdc ? `${r.imdc.total} (${r.imdc.riskGroup})` : NOT_APPLICABLE],
-        ['Баллы Child-Pugh', hcc ? `${r.cps.total} (класс ${r.cps.letter})` : NOT_APPLICABLE],
+        ['Баллы Child-Pugh', hcc
+            ? `${r.cps.total} (класс ${r.cps.letter}; ${formatCpsSurvival(r.cps.survival)})`
+            : NOT_APPLICABLE],
         ['Индекс ALBI', hcc && r.albi ? `${r.albi.scoreText} (grade ${r.albi.grade})` : NOT_APPLICABLE],
         ['Баллы MELD', meld
             ? `${meld.score} (ожидаемая 3-месячная летальность ${formatPercent(meld.mortality3m)})`

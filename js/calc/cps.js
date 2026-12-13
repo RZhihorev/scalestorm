@@ -7,6 +7,13 @@ const bilirubinPoints = (v) => v < 34.2 ? 1 : v <= 51.3 ? 2 : 3;
 const albuminPoints = (v) => v > 35 ? 1 : v >= 28 ? 2 : 3;
 const inrPoints = (v) => v < 1.7 ? 1 : v <= 2.3 ? 2 : 3;
 
+// КонсультантПлюс (оценка ЦП по Child-Pugh): 1-годичная / 2-летняя выживаемость
+const CPS_SURVIVAL = [
+    { year1: 100, year2: 85 },
+    { year1: 81, year2: 57 },
+    { year1: 45, year2: 35 }
+];
+
 export function calculateCps(f) {
     if (!f.isHcc) {
         return null;
@@ -37,6 +44,7 @@ export function calculateCps(f) {
         ),
         total,
         letter: 'ABC'[classIndex],
-        category: CPS_CLASS_LABELS[classIndex]
+        category: CPS_CLASS_LABELS[classIndex],
+        survival: CPS_SURVIVAL[classIndex]
     };
 }
