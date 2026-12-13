@@ -1,20 +1,31 @@
 // Сборка текста протокола из результатов расчёта. DOM не используется.
 
+const NOT_APPLICABLE = 'не применимо';
+
+const formatPercent = (value) => String(value).replace('.', ',') + '%';
+
 export function buildBriefReport(f, r) {
-    return (
-        'КРАТКАЯ СВОДКА для ГОК\n' +
-        'Баллы G8: ' + r.g8.total + '\n' +
-        'Баллы CARG: ' + r.carg.total + '\n' +
-        'Проценты PPS: ' + r.pps.total + '\n' +
-        'Баллы PPI: ' + r.ppi.total + '\n' +
-        'Баллы Khorana: ' + r.khorana.total + '\n' +
-        'Баллы Caprini: ' + r.caprini.total + '\n' +
-        'Баллы IMDC: ' + (f.isImdc ? r.imdc.total : 'не применимо') + '\n' +
-        'Child-Pugh: ' + (f.isHcc ? r.cps.total + ' (класс ' + r.cps.letter + ')' : 'не применимо') + '\n' +
-        'ALBI: ' + (f.isHcc && r.albi ? r.albi.scoreText + ' (grade ' + r.albi.grade + ')' : 'не применимо') + '\n' +
-        'MELD: ' + (f.isHcc && r.meld && !r.meld.incomplete ? r.meld.score : 'не применимо') + '\n' +
-        'Резерв печени: ' + (f.isHcc && r.reserve && r.reserve.level ? r.reserve.level.toLowerCase() : 'не применимо')
-    );
+    const hcc = Boolean(f.isHcc);
+    const meld = hcc && r.meld && !r.meld.incomplete ? r.meld : null;
+
+    const rows = [
+        ['Баллы G8', r.g8.total],
+        ['Баллы CARG', r.carg.total],
+        ['Проценты PPS', r.pps.total],
+        ['Баллы PPI', r.ppi.total],
+        ['Баллы Khorana', r.khorana.total],
+        ['Баллы Caprini', r.caprini.total],
+        ['Баллы IMDC', f.isImdc ? r.imdc.total : NOT_APPLICABLE],
+        ['Баллы Child-Pugh', hcc ? `${r.cps.total} (класс ${r.cps.letter})` : NOT_APPLICABLE],
+        ['Индекс ALBI', hcc && r.albi ? `${r.albi.scoreText} (grade ${r.albi.grade})` : NOT_APPLICABLE],
+        ['Баллы MELD', meld
+            ? `${meld.score} (ожидаемая 3-месячная летальность ${formatPercent(meld.mortality3m)})`
+            : NOT_APPLICABLE],
+        ['Резерв печени', hcc && r.reserve?.level ? r.reserve.level.toLowerCase() : NOT_APPLICABLE]
+    ];
+
+    return ['КРАТКАЯ СВОДКА для ГОК', ...rows.map(([label, value]) => `${label}: ${value}`)]
+        .join('\n');
 }
 
 export function buildReportLines(f, r) {

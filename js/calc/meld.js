@@ -1,6 +1,19 @@
 const BILIRUBIN_UMOL_PER_MGDL = 17.1;
 const CREATININE_UMOL_PER_MGDL = 88.4;
 
+// Wiesner R. et al., Gastroenterology 2003;124:91–96 (Table 4)
+const MELD_MORTALITY_3M = [
+    { max: 9, percent: 1.9 },
+    { max: 19, percent: 6.0 },
+    { max: 29, percent: 19.6 },
+    { max: 39, percent: 52.6 },
+    { max: Infinity, percent: 71.3 }
+];
+
+function meldMortality3m(score) {
+    return MELD_MORTALITY_3M.find(band => score <= band.max).percent;
+}
+
 export function calculateMeld(f) {
     if (!f.isHcc) {
         return null;
@@ -39,6 +52,7 @@ export function calculateMeld(f) {
     return {
         incomplete: false,
         score,
+        mortality3m: meldMortality3m(score),
         lines: [
             ` - Билирубин общий: ${bilirubinUmol} мкмоль/л`,
             ` - Креатинин: ${creatinineUmol} мкмоль/л` +
