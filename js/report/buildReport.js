@@ -22,7 +22,7 @@ export function buildBriefReport(f, r) {
         ['Баллы PPI', `${r.ppi.total} (ожидаемая выживаемость ${r.ppi.survival})`],
         ['Баллы Khorana', `${r.khorana.total} (${r.khorana.riskGroup})`],
         ['Баллы Caprini', `${r.caprini.total} (${r.caprini.riskGroup})`],
-        ['Баллы IMDC', f.isImdc ? r.imdc.total : NOT_APPLICABLE],
+        ['Баллы IMDC', f.isImdc ? `${r.imdc.total} (${r.imdc.riskGroup})` : NOT_APPLICABLE],
         ['Баллы Child-Pugh', hcc ? `${r.cps.total} (класс ${r.cps.letter})` : NOT_APPLICABLE],
         ['Индекс ALBI', hcc && r.albi ? `${r.albi.scoreText} (grade ${r.albi.grade})` : NOT_APPLICABLE],
         ['Баллы MELD', meld
