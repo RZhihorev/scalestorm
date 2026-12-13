@@ -1,15 +1,22 @@
 // Сборка текста протокола из результатов расчёта. DOM не используется.
 
 const NOT_APPLICABLE = 'не применимо';
-
 const formatPercent = (value) => String(value).replace('.', ',') + '%';
+
+const formatG8 = (g8) =>
+    `${g8.total} (` +
+    (g8.cgaRecommended
+        ? 'показана комплексная гериатрическая оценка'
+        : 'скрининг отрицательный') +
+    ')';
+
 
 export function buildBriefReport(f, r) {
     const hcc = Boolean(f.isHcc);
     const meld = hcc && r.meld && !r.meld.incomplete ? r.meld : null;
 
     const rows = [
-        ['Баллы G8', r.g8.total],
+        ['Баллы G8', formatG8(r.g8)],
         ['Баллы CARG', r.carg.total],
         ['Проценты PPS', r.pps.total],
         ['Баллы PPI', `${r.ppi.total} (ожидаемая выживаемость ${r.ppi.survival})`],

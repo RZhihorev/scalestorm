@@ -1,5 +1,8 @@
 import { G8_FOOD_INTAKE_ANSWERS, G8_WEIGHT_LOSS_ANSWERS, G8_MOBILITY_ANSWERS, G8_DEMENTIA_ANSWERS, G8_BMI_LABELS, G8_MORE_THREE_DRUGS_ANSWERS, G8_SELF_ESTEEM_ANSWERS, G8_AGE_LABELS, G8_TOXICITY_LOW_SCORE, G8_TOXICITY_HIGH_SCORE } from '../data/g8.js';
 
+// Bellera C. A. et al., Ann Oncol 2012; ASCO: G8 ≤ 14 — показана КГО
+const G8_CGA_THRESHOLD = 14;
+
 export function calculateG8(f, body, ageWord) {
     const food = f.radio('g8-food-intake');
     const weightLoss = f.radio('g8-weight-loss');
@@ -34,6 +37,7 @@ export function calculateG8(f, body, ageWord) {
     return {
         lines,
         total,
+        cgaRecommended: total <= G8_CGA_THRESHOLD,
         toxicity: total < 14 ? G8_TOXICITY_LOW_SCORE : G8_TOXICITY_HIGH_SCORE
     };
 }
