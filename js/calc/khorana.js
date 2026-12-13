@@ -1,5 +1,8 @@
 import { KHORANA_SITE_ANSWERS, KHORANA_PLATELETS_ANSWERS, KHORANA_HEMOGLOBIN_ANSWERS, KHORANA_ERYTHROPOIETIN_ANSWERS, KHORANA_ERY_HEM_ANSWERS, KHORANA_LEUKOCYTES_ANSWERS, KHORANA_BMI_ANSWERS, KHORANA_TOTAL_SCORE_LABELS } from '../data/khorana.js';
 
+// Khorana A. A. et al., Blood 2008;111:4902–4907
+const KHORANA_RISK_GROUPS = ['низкий риск', 'промежуточный риск', 'высокий риск'];
+
 export function calculateKhorana(f, body) {
     const siteScore = f.radio('khorana-site');
     const plateletsScore = f.platelets < 350 ? 0 : 1;
@@ -27,5 +30,10 @@ export function calculateKhorana(f, body) {
             body.bmi + ' кг/м.кв. ' + KHORANA_BMI_ANSWERS[bmiScore]
     ];
 
-    return { lines, total, category: KHORANA_TOTAL_SCORE_LABELS[categoryIndex] };
+    return {
+    lines,
+    total,
+    category: KHORANA_TOTAL_SCORE_LABELS[categoryIndex],
+    riskGroup: KHORANA_RISK_GROUPS[categoryIndex]
+    };
 }
