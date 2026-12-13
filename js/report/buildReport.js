@@ -12,7 +12,7 @@ export function buildBriefReport(f, r) {
         ['Баллы G8', r.g8.total],
         ['Баллы CARG', r.carg.total],
         ['Проценты PPS', r.pps.total],
-        ['Баллы PPI', r.ppi.total],
+        ['Баллы PPI', `${r.ppi.total} (ожидаемая выживаемость ${r.ppi.survival})`],
         ['Баллы Khorana', r.khorana.total],
         ['Баллы Caprini', r.caprini.total],
         ['Баллы IMDC', f.isImdc ? r.imdc.total : NOT_APPLICABLE],
@@ -21,7 +21,7 @@ export function buildBriefReport(f, r) {
         ['Баллы MELD', meld
             ? `${meld.score} (ожидаемая 3-месячная летальность ${formatPercent(meld.mortality3m)})`
             : NOT_APPLICABLE],
-        ['Резерв печени', hcc && r.reserve?.level ? r.reserve.level.toLowerCase() : NOT_APPLICABLE]
+        ['Функциональный резерв печени', hcc && r.reserve?.level ? r.reserve.level.toLowerCase() : NOT_APPLICABLE]
     ];
 
     return ['КРАТКАЯ СВОДКА для ГОК', ...rows.map(([label, value]) => `${label}: ${value}`)]

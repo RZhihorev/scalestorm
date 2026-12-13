@@ -1,5 +1,12 @@
 import { PPI_PPS_ANSWERS, PPI_FOOD_INTAKE_SCORES, PPI_FOOD_INTAKE_ANSWERS, PPI_SWELLING_SCORES, PPI_SWELLING_ANSWERS, PPI_DYSPNOEA_SCORES, PPI_DYSPNOEA_ANSWERS, PPI_DELIRIUM_SCORES, PPI_DELIRIUM_ANSWERS, PPI_TOTAL_SCORE_LABELS } from '../data/ppi.js';
 
+// Morita T. et al., Support Care Cancer 1999;7:128–133
+const PPI_SURVIVAL_TEXT = [
+    'более 6 недель', // PPI ≤ 4
+    '3–6 недель', // 4 < PPI ≤ 6
+    'менее 3 недель' // PPI > 6
+];
+
 export function calculatePpi(f, ppsTotal) {
     let ppsScore;
     let ppsIndex;
@@ -36,5 +43,10 @@ export function calculatePpi(f, ppsTotal) {
         '5. Делирий по критериям DSM-IV: ' + PPI_DELIRIUM_ANSWERS[delirium]
     ];
 
-    return { lines, total, category: PPI_TOTAL_SCORE_LABELS[categoryIndex] };
+    return {
+        lines,
+        total,
+        category: PPI_TOTAL_SCORE_LABELS[categoryIndex],
+        survival: PPI_SURVIVAL_TEXT[categoryIndex]
+    };
 }
