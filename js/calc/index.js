@@ -9,6 +9,7 @@ import { calculateCaprini } from './caprini.js';
 import { calculateImdc } from './imdc.js';
 import { calculateCps } from './cps.js';
 import { calculateAlbi } from './albi.js';
+import { calculateMeld } from './meld.js';
 
 export function calculateAll(f) {
     const ageWord = getAgeWord(f.age);
@@ -26,6 +27,7 @@ export function calculateAll(f) {
         caprini: calculateCaprini(f, body),
         imdc: calculateImdc(f),
         cps: calculateCps(f),
-        albi: calculateAlbi(f)
+        albi: calculateAlbi(f),
+        meld: calculateMeld(f)
     };
 }

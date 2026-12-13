@@ -31,8 +31,8 @@ export function calculateAlbi(f) {
         grade: g.grade,
         category: g.label,
         lines: [
-            `Альбумин: ${albumin} г/л`,
-            `Билирубин общий: ${bilirubin} мкмоль/л`
+            ` - Альбумин: ${albumin} г/л`,
+            ` - Билирубин общий: ${bilirubin} мкмоль/л`
         ]
     };
 }

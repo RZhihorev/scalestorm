@@ -11,7 +11,8 @@ export function buildBriefReport(f, r) {
         'Баллы Caprini: ' + r.caprini.total + '\n' +
         'Баллы IMDC: ' + (f.isImdc ? r.imdc.total : 'не применимо') + '\n' +
         'Child-Pugh: ' + (f.isHcc ? r.cps.total + ' (класс ' + r.cps.letter + ')' : 'не применимо') + '\n' +
-        'ALBI: ' + (f.isHcc && r.albi ? r.albi.scoreText + ' (grade ' + r.albi.grade + ')' : 'не применимо')
+        'ALBI: ' + (f.isHcc && r.albi ? r.albi.scoreText + ' (grade ' + r.albi.grade + ')' : 'не применимо') + '\n' +
+        'MELD: ' + (f.isHcc && r.meld && !r.meld.incomplete ? r.meld.score : 'не применимо')
     );
 }
 
@@ -186,6 +187,16 @@ export function buildReportLines(f, r) {
             'Индекс ALBI: ' + r.albi.scoreText,
             'Градация (Johnson P. J. et al., 2015; Hiraoka A. et al., 2017): ' + r.albi.category
         );
+    }
+
+    // MELD (классический, UNOS)
+    if (f.isHcc && r.meld) {
+        lines.push('');
+        lines.push('ШКАЛА MELD - ОЦЕНКА ТЯЖЕСТИ ПЕЧЁНОЧНОЙ НЕДОСТАТОЧНОСТИ');
+        lines.push(...r.meld.lines);
+        if (!r.meld.incomplete) {
+            lines.push('', 'Сумма баллов MELD (UNOS; Kamath P. S. et al., 2001): ' + r.meld.score);
+        }
     }
 
     return lines;
