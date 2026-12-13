@@ -21,7 +21,7 @@ export function buildBriefReport(f, r) {
         ['Проценты PPS', `${r.pps.total} (соответствие шкале ECOG не проводится)`],
         ['Баллы PPI', `${r.ppi.total} (ожидаемая выживаемость ${r.ppi.survival})`],
         ['Баллы Khorana', `${r.khorana.total} (${r.khorana.riskGroup})`],
-        ['Баллы Caprini', r.caprini.total],
+        ['Баллы Caprini', `${r.caprini.total} (${r.caprini.riskGroup})`],
         ['Баллы IMDC', f.isImdc ? r.imdc.total : NOT_APPLICABLE],
         ['Баллы Child-Pugh', hcc ? `${r.cps.total} (класс ${r.cps.letter})` : NOT_APPLICABLE],
         ['Индекс ALBI', hcc && r.albi ? `${r.albi.scoreText} (grade ${r.albi.grade})` : NOT_APPLICABLE],

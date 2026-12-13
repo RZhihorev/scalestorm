@@ -1,6 +1,14 @@
 import { CAPRINI_MAIN_ITEMS, CAPRINI_EXTRA_ITEMS, CAPRINI_TOTAL_SCORE_LABELS } from '../data/caprini.js';
 import { yesNoAnswer, sumScores } from '../utils/format.js';
 
+// Caprini Risk Assessment Model, версия 2013 г.
+const CAPRINI_RISK_GROUPS = [
+    'низкий риск',
+    'умеренный риск',
+    'высокий риск',
+    'очень высокий риск'
+];
+
 // Оценивает список пунктов; нумерация продолжается с startNumber.
 function evaluateCapriniItems(items, startNumber, f, body) {
     return items.map((item, index) => {
@@ -38,6 +46,7 @@ export function calculateCaprini(f, body) {
         mainLines: mainItems.map((item) => item.line),
         extraLines: extraItems.map((item) => item.line),
         total,
-        category: CAPRINI_TOTAL_SCORE_LABELS[categoryIndex]
+        category: CAPRINI_TOTAL_SCORE_LABELS[categoryIndex],
+        riskGroup: CAPRINI_RISK_GROUPS[categoryIndex]
     };
 }
