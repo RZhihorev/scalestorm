@@ -10,11 +10,17 @@ import { calculateImdc } from './imdc.js';
 import { calculateCps } from './cps.js';
 import { calculateAlbi } from './albi.js';
 import { calculateMeld } from './meld.js';
+import { calculateLiverReserve } from './reserve.js';
 
 export function calculateAll(f) {
     const ageWord = getAgeWord(f.age);
     const body = calculateBodyMetrics(f);
     const pps = calculatePps(f);
+
+    // Печёночные шкалы считаются отдельно: резерв печени строится на их результатах
+    const cps = calculateCps(f);
+    const albi = calculateAlbi(f);
+    const meld = calculateMeld(f);
 
     return {
         ageWord,
@@ -26,8 +32,9 @@ export function calculateAll(f) {
         khorana: calculateKhorana(f, body),
         caprini: calculateCaprini(f, body),
         imdc: calculateImdc(f),
-        cps: calculateCps(f),
-        albi: calculateAlbi(f),
-        meld: calculateMeld(f)
+        cps,
+        albi,
+        meld,
+        reserve: calculateLiverReserve(f, cps, albi, meld)
     };
 }

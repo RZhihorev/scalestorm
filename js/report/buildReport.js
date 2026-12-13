@@ -12,7 +12,8 @@ export function buildBriefReport(f, r) {
         'Баллы IMDC: ' + (f.isImdc ? r.imdc.total : 'не применимо') + '\n' +
         'Child-Pugh: ' + (f.isHcc ? r.cps.total + ' (класс ' + r.cps.letter + ')' : 'не применимо') + '\n' +
         'ALBI: ' + (f.isHcc && r.albi ? r.albi.scoreText + ' (grade ' + r.albi.grade + ')' : 'не применимо') + '\n' +
-        'MELD: ' + (f.isHcc && r.meld && !r.meld.incomplete ? r.meld.score : 'не применимо')
+        'MELD: ' + (f.isHcc && r.meld && !r.meld.incomplete ? r.meld.score : 'не применимо') + '\n' +
+        'Резерв печени: ' + (f.isHcc && r.reserve && r.reserve.level ? r.reserve.level.toLowerCase() : 'не применимо')
     );
 }
 
@@ -197,6 +198,20 @@ export function buildReportLines(f, r) {
         if (!r.meld.incomplete) {
             lines.push('', 'Сумма баллов MELD (UNOS; Kamath P. S. et al., 2001): ' + r.meld.score);
         }
+    }
+
+    // Функциональный резерв печени
+    if (f.isHcc && r.reserve) {
+        lines.push('');
+        lines.push('ФУНКЦИОНАЛЬНЫЙ РЕЗЕРВ ПЕЧЕНИ');
+        lines.push(
+            ...r.reserve.lines,
+            '',
+            'Функциональный резерв печени (RUSSCO 2026; D\u2019Avola D. et al., 2022): ' +
+                (r.reserve.level
+                    ? r.reserve.level.toLowerCase()
+                    : 'не классифицируется однозначно по критериям')
+        );
     }
 
     return lines;
