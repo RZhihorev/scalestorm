@@ -41,6 +41,16 @@ export function calculateLiverReserve(f, cps, albi, meld) {
         3: 'требуется и проводится'
     }[etiotropic] || 'не указано';
 
+    const portalFactors = [];
+    if (ascites) portalFactors.push('асцит');
+    if (encephalopathy) portalFactors.push('энцефалопатия');
+    if (varices) portalFactors.push('ВРВ пищевода/желудка 2–3 степени');
+    if (bleeding) portalFactors.push('кровотечения из ВРВ');
+
+    const portalText = portalFactors.length
+        ? 'есть (' + portalFactors.join(', ') + ')'
+        : 'нет';
+
     return {
         level,
         lines: [
@@ -50,8 +60,9 @@ export function calculateLiverReserve(f, cps, albi, meld) {
             ` - Признаки декомпенсации печени в анамнезе: ${
                 noPriorDecompensation ? 'нет' : 'есть'}`,
             ` - Этиотропное лечение: ${etiotropicText}`,
-            ` - Варикозно расширенные вены пищевода/желудка 2–3 степени: ${varices ? 'есть' : 'нет'}`,
-            ` - Рецидивирующие кровотечения из варикозно расширенных вен: ${bleeding ? 'есть' : 'нет'}`
+            ` - Наличие клинически значимой портальной гипертензии (асцит, ` +
+                `энцефалопатия, варикозно расширенные вены пищевода/желудка ` +
+                `и/или кровотечения из них): ${portalText}`
         ]
     };
 }

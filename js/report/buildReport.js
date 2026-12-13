@@ -196,7 +196,7 @@ export function buildReportLines(f, r) {
         lines.push('ШКАЛА MELD - ОЦЕНКА ТЯЖЕСТИ ПЕЧЁНОЧНОЙ НЕДОСТАТОЧНОСТИ');
         lines.push(...r.meld.lines);
         if (!r.meld.incomplete) {
-            lines.push('', 'Сумма баллов MELD (UNOS; Kamath P. S. et al., 2001): ' + r.meld.score);
+            lines.push('', 'Расчётные баллы MELD (UNOS; Kamath P. S. et al., 2001): ' + r.meld.score);
         }
     }
 
