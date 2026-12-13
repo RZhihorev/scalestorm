@@ -1,6 +1,9 @@
 import { CARG_BINARY_ITEMS, CARG_TOTAL_SCORE_LABELS } from '../data/carg.js';
 import { yesNoAnswer, sumScores } from '../utils/format.js';
 
+// Hurria A. et al., J Clin Oncol 2011;29:3457–3465
+const CARG_RISK_GROUPS = ['низкий риск', 'промежуточный риск', 'высокий риск'];
+
 export function calculateCarg(f, body, ageWord) {
     const binaryItems = CARG_BINARY_ITEMS.map((item) => {
         const isYes = f.flag(item.id);
@@ -69,5 +72,10 @@ export function calculateCarg(f, body, ageWord) {
         ...[7, 8, 9, 10, 11].map((number) => binaryByNumber(number).line)
     ];
 
-    return { lines, total, category: CARG_TOTAL_SCORE_LABELS[categoryIndex] };
+    return {
+        lines,
+        total,
+        category: CARG_TOTAL_SCORE_LABELS[categoryIndex],
+        riskGroup: CARG_RISK_GROUPS[categoryIndex]
+    };
 }

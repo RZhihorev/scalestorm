@@ -17,8 +17,8 @@ export function buildBriefReport(f, r) {
 
     const rows = [
         ['Баллы G8', formatG8(r.g8)],
-        ['Баллы CARG', r.carg.total],
-        ['Проценты PPS', r.pps.total],
+        ['Баллы CARG', `${r.carg.total} (${r.carg.riskGroup})`],
+        ['Проценты PPS', `${r.pps.total} (соответствие шкале ECOG не проводится)`],
         ['Баллы PPI', `${r.ppi.total} (ожидаемая выживаемость ${r.ppi.survival})`],
         ['Баллы Khorana', r.khorana.total],
         ['Баллы Caprini', r.caprini.total],
