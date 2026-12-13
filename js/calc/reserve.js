@@ -1,3 +1,19 @@
+const ADVICE_PRESERVED =  
+        'при сохранной или компенсированной функции печени возможно выполнение ' +
+        'практически любых хирургических, локорегионарных и химиотерапевтических ' +
+        'методов лечения опухоли печени';
+const ADVICE_LIMITED = 
+        'целесообразно на первом этапе рассмотреть возможность симптоматической и ' +
+        'этиотропной терапии цирроза и его осложнений, для чего необходима ' +
+        'консультация гастроэнтеролога/гепатолога';
+
+const RESERVE_ADVICE = {
+    'Оптимальный': ADVICE_PRESERVED,
+    'Субоптимальный': ADVICE_PRESERVED,
+    'Ограниченный': ADVICE_LIMITED,
+    'Плохой': ADVICE_LIMITED
+};
+
 export function calculateLiverReserve(f, cps, albi, meld) {
     if (!f.isHcc || !cps || !albi) {
         return null;
@@ -53,6 +69,7 @@ export function calculateLiverReserve(f, cps, albi, meld) {
 
     return {
         level,
+        advice: level ? RESERVE_ADVICE[level] : null,
         lines: [
             ` - Child-Pugh: ${total} баллов (класс ${cps.letter})`,
             ` - ALBI: ${albi.scoreText} (степень ${g})`,

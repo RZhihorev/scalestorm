@@ -11,7 +11,7 @@ const formatG8 = (g8) =>
     ')';
 
     const formatCpsSurvival = (s) =>
-    `выживаемость: 1 год — ${s.year1}%, 2 года — ${s.year2}%`;
+    `выживаемость: 1 год - ${s.year1}%, 2 года - ${s.year2}%`;
 
 export function buildBriefReport(f, r) {
     const hcc = Boolean(f.isHcc);
@@ -32,7 +32,9 @@ export function buildBriefReport(f, r) {
         ['Баллы MELD', meld
             ? `${meld.score} (ожидаемая 3-месячная летальность ${formatPercent(meld.mortality3m)})`
             : NOT_APPLICABLE],
-        ['Функциональный резерв печени', hcc && r.reserve?.level ? r.reserve.level.toLowerCase() : NOT_APPLICABLE]
+        ['Функциональный резерв печени', hcc && r.reserve?.level
+            ? `${r.reserve.level.toLowerCase()} (${r.reserve.advice})`
+            : NOT_APPLICABLE]
     ];
 
     return ['КРАТКАЯ СВОДКА для ГОК', ...rows.map(([label, value]) => `${label}: ${value}`)]
