@@ -50,3 +50,13 @@ if (copyButton) {
 }
 
 initAppInfo();
+
+const aboutDialog = document.getElementById("app-about-dialog");
+
+document.querySelector("[data-about-open]")
+  .addEventListener("click", () => aboutDialog.showModal());
+
+// Клик по серой подложке закрывает окно
+aboutDialog.addEventListener("click", (e) => {
+  if (e.target === aboutDialog) aboutDialog.close();
+});

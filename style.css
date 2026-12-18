@@ -835,42 +835,54 @@ button:disabled,
 /* ==========================================================
    Шапка, «О проекте», цитата
    ========================================================== */
+.input-panel { --panel-pad: 24px; }
+
 .app-header {
-  margin-bottom: 24px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--border-default);
-}
-
-.app-header .app-header__title { margin: 0 0 4px; }
-
-.app-header .app-header__subtitle {
-  margin: 0 0 8px;
-  font-size: 0.9375rem;
-  line-height: 1.4;
-  color: var(--text-secondary);
-}
-
-.app-about {
-  min-width: 0;
-  color: var(--text-secondary);
-}
-
-.app-about__summary {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  width: fit-content;
-  max-width: 100%;
-  padding: 4px 0;
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  list-style: none;
-  cursor: pointer;
+  align-items: baseline;
+  gap: 2px 16px;
+  margin: calc(var(--panel-pad) * -1) calc(var(--panel-pad) * -1) 20px;
+  padding: 12px var(--panel-pad);
+  background-color: var(--background-input);
+  border-bottom: 1px solid var(--border-default);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
 }
 
-.app-about__summary::-webkit-details-marker { display: none; }
-.app-about__summary::marker { content: ""; }
+.app-header .app-header__title {
+  margin: 0;
+  font-size: 2.25rem;
+  line-height: 1.1;
+}
+
+.app-header .app-header__subtitle {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.3;
+  color: var(--text-secondary);
+}
+
+/* Кнопка-ссылка «версия · О проекте» (сброс глобального стиля button) */
+.app-about__open,
+.app-about__open:hover,
+.app-about__open:active {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-height: 0;
+  margin-left: auto;
+  padding: 4px 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  background: none;
+  border: 0;
+  border-radius: 3px;
+  transform: none;
+}
 
 .app-about__version { font-variant-numeric: tabular-nums; }
 .app-about__separator { color: var(--border-input); }
@@ -881,28 +893,56 @@ button:disabled,
   text-underline-offset: 3px;
 }
 
-.app-about__summary:hover .app-about__toggle {
+.app-about__open:hover .app-about__toggle {
   color: var(--accent-hover);
   text-decoration-style: solid;
 }
 
-.app-about__summary:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-  border-radius: 3px;
+/* Модальное окно */
+.app-about-dialog {
+  width: min(42rem, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  color: var(--text-primary);
+  background-color: var(--background-card);
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
 }
 
-.app-about[open] .app-about__toggle {
-  color: var(--accent-active);
-  text-decoration-style: solid;
+.app-about-dialog::backdrop {
+  background-color: rgba(15, 23, 42, 0.55);
+}
+
+body:has(.app-about-dialog[open]) { overflow: hidden; }
+
+.app-about__content { padding: 20px 24px 24px; }
+
+.app-about__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.app-about__head h2 { margin: 0; }
+
+.app-about__head form { margin: 0; }
+
+.app-about__close {
+  min-height: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font-size: 1.5rem;
+  line-height: 1;
 }
 
 .app-about__content {
-  margin-top: 10px;
-  padding: 14px 16px;
-  background-color: var(--background-card);
-  border: 1px solid var(--border-default);
-  border-radius: 8px;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--text-primary);
 }
 
 .app-about__list {
@@ -914,49 +954,44 @@ button:disabled,
 .app-about__row {
   display: grid;
   grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
-  gap: 4px 12px;
+  gap: 4px 16px;
 }
 
 .app-about__row dt,
 .app-about__row dd {
   margin: 0;
-  font-size: 0.875rem;
-  line-height: 1.5;
+  font-size: inherit;
+  line-height: inherit;
   overflow-wrap: anywhere;
 }
 .app-about__row dt { color: var(--text-secondary); }
-.app-about__row dd { color: var(--text-primary); }
 
+.app-about__limitations,
 .app-about__content .app-about__note {
-  margin: 12px 0 0;
-  padding-top: 10px;
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--text-secondary);
+  margin: 16px 0 0;
+  padding-top: 16px;
   border-top: 1px solid var(--border-default);
 }
 
-.app-about__limitations {
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border-default);
+.app-about__limitations h3 {
+  margin: 0 0 10px;
+  font-size: 1.0625rem;
+  line-height: 1.3;
 }
 
-.app-about__limitations h2 {
-  margin: 0 0 8px;
-  font-size: 0.875rem;
-  font-weight: 700;
-  line-height: 1.4;
+.app-about__limitations p,
+.app-about__content .app-about__note {
+  font-size: inherit;
+  line-height: inherit;
   color: var(--text-primary);
+  hyphens: auto;
+  text-wrap: pretty;
 }
 
-.app-about__limitations p {
-  margin: 0 0 8px;
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  color: var(--text-secondary);
-}
+.app-about__limitations p { margin: 0 0 10px; }
 .app-about__limitations p:last-child { margin-bottom: 0; }
+
+.app-about__content .app-about__note { color: var(--text-secondary); }
 
 .app-quote {
   margin: 32px 0 0;
@@ -1033,13 +1068,6 @@ button:disabled,
   .imdc-block .imdc-note { justify-content: flex-start; }
 }
 
-@container patient-panel (max-width: 28rem) {
-  .app-about__row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2px;
-  }
-}
-
 /* Узкий экран: отчёт под формой */
 @media (max-width: 60rem) {
   .app-container { grid-template-columns: minmax(0, 1fr); }
@@ -1066,8 +1094,20 @@ button:disabled,
   fieldset { padding: 10px 12px 14px; }
 
   h1 { font-size: 1.625rem; }
+  .input-panel { --panel-pad: 16px; }
 
   .results-disclaimer { padding: 14px 16px; }
+
+  .app-header .app-header__title { font-size: 2rem; }
+
+  .app-about__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .app-about__content {
+    padding: 16px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
