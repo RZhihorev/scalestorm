@@ -2,9 +2,9 @@
 
 export const APP_INFO = Object.freeze({
     name: "Scalestorm",
-    version: "0.10.1",
+    version: "0.10.2",
     author: "Жихорев Р. С.",
-    buildDate: "2026-12-13"
+    buildDate: "2026-12-18"
 });
 
 export function renderAppInfo() {
