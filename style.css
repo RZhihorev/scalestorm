@@ -1327,3 +1327,234 @@ body:has(.app-about-dialog[open]) { overflow: hidden; }
   button,
   .button { transition: none; }
 }
+
+/* ==========================================================
+   Цветная полоска слева у блоков калькуляторов
+   ========================================================== */
+.calculator-block {
+  --block-color: #0c4a9b;   /* тёмный navy: общие данные, IMDC, CPS */
+  border-left: 4px solid var(--block-color);
+}
+
+.calculator-block:has(.caprini-layout)  { --block-color: #9f1239; } /* тромбоз */
+.calculator-block:has(.pps-layout),
+.calculator-block:has(.ppi-layout)      { --block-color: #115e59; } /* паллиатив */
+.calculator-block:has(.g8-layout),
+#carg-block                             { --block-color: #4c1d95; } /* гериатрия */
+
+/* Заголовок блока: жирный, в цвет полоски */
+.calculator-block > :is(h1, h2, h3, h4) {
+  font-weight: 700;
+  color: var(--block-color);
+}
+
+/* Переключатели и акценты внутри блока в цвет полоски */
+.calculator-block input[type="radio"],
+.calculator-block input[type="checkbox"] {
+  accent-color: var(--block-color);
+}
+
+/* PPS: труба и узлы в цвет полоски блока */
+.calculator-block #pps-total {
+  --pipe-bg: color-mix(in srgb, var(--block-color) 10%, white);
+  --pipe-border: color-mix(in srgb, var(--block-color) 35%, white);
+  --pipe-fill: color-mix(in srgb, var(--block-color) 55%, white);
+  --pipe-fill-border: color-mix(in srgb, var(--block-color) 80%, white);
+}
+
+/* Выбранный узел: цвет и ореол */
+.calculator-block #pps-total > label > input[type="radio"]:checked {
+  background-color: var(--block-color);
+  border-color: var(--block-color);
+  box-shadow:
+    inset 0 0 0 3px #ffffff,
+    0 0 0 3px color-mix(in srgb, var(--block-color) 20%, transparent);
+}
+
+/* Узлы в заполненной части */
+.calculator-block #pps-total > label:has(input:checked) ~ label > input[type="radio"] {
+  background-color: color-mix(in srgb, var(--block-color) 20%, white);
+  border-color: var(--pipe-fill-border);
+}
+
+/* Подпись выбранного значения и наведение */
+.calculator-block #pps-total > label:has(input:checked) {
+  color: color-mix(in srgb, var(--block-color) 85%, black);
+}
+.calculator-block #pps-total > label > input[type="radio"]:hover {
+  border-color: var(--block-color);
+}
+
+/* PPS: плашка «Лучшее соответствие» в цвет блока */
+.calculator-block .pps-reserve.pps-best-fit:not(.pps-best-fit--partial) {
+  background-color: color-mix(in srgb, var(--block-color) 6%, white);
+  border-color: color-mix(in srgb, var(--block-color) 30%, white);
+  border-left-color: var(--block-color);
+}
+
+.calculator-block .pps-reserve.pps-best-fit:not(.pps-best-fit--partial) .pps-best-fit__level {
+  color: color-mix(in srgb, var(--block-color) 85%, black);
+  border-color: color-mix(in srgb, var(--block-color) 45%, white);
+}
+
+/* Неполное совпадение: оранжевый предупреждающий акцент оставляем,
+   но фон и рамку делаем тёплыми, чтобы не спорить с бирюзой блока */
+.calculator-block .pps-reserve.pps-best-fit--partial {
+  background-color: #fffbeb;
+  border-color: #fcd34d;
+  border-left-color: #d97706;
+}
+
+/* ==========================================================
+   Панель настроек: единая панель с нейтральной полоской
+   ========================================================== */
+.settings-layout {
+  --settings-color: #475569;   /* графитовый: служебный, вне тематических цветов */
+
+  position: relative;
+  gap: 0;
+  margin-top: 28px;            /* место под подпись */
+  background-color: #ffffff;
+  border: 1px solid var(--border-default);
+  border-left: 4px solid var(--settings-color);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+  overflow: visible;
+}
+
+/* Подпись над панелью */
+.settings-layout::before {
+  position: absolute;
+  top: -26px;
+  left: 2px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--settings-color);
+}
+
+/* Внутренние блоки: без своих рамок и теней */
+.settings-layout > .settings-block {
+  margin: 0;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Разделитель между колонками */
+.settings-layout > .settings-block + .settings-block {
+  border-left: 1px solid var(--border-default);
+}
+
+/* Чекбоксы настроек в цвет панели */
+.settings-layout input[type="checkbox"],
+.settings-layout input[type="radio"],
+#erythropoietin {
+  accent-color: var(--settings-color);
+}
+
+/* Узкая панель: колонки друг под другом, разделитель горизонтальный */
+@container patient-panel (max-width: 36rem) {
+  .settings-layout > .settings-block + .settings-block {
+    border-left: 0;
+    border-top: 1px solid var(--border-default);
+  }
+}
+
+/* ==========================================================
+   Кнопки действий: расчёт и копирование
+   ========================================================== */
+:root {
+  --action-color: #0c4a9b;   /* совпадает с цветом блоков по умолчанию */
+  --action-hover: #0a3d82;
+  --action-active: #082f66;
+}
+
+/* Контейнер кнопок — общий родитель #main-button */
+:has(> #main-button) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: stretch;
+}
+
+#main-button,
+#copy-button {
+  min-height: 46px;
+  padding: 10px 20px;
+  font-size: 1.0625rem;
+  letter-spacing: 0.02em;
+  border-radius: 10px;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.1s ease;
+}
+
+/* Иконки через mask: берут цвет текста кнопки */
+#main-button::before,
+#copy-button::before {
+  content: "";
+  flex-shrink: 0;
+  width: 1.15em;
+  height: 1.15em;
+  background-color: currentColor;
+  -webkit-mask: var(--btn-icon) center / contain no-repeat;
+          mask: var(--btn-icon) center / contain no-repeat;
+}
+
+/* Главная кнопка */
+#main-button {
+  --btn-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M4 12l5 5L20 6'/></svg>");
+  flex: 2 1 14rem;
+  color: #ffffff;
+  background-color: var(--action-color);
+  border: 1px solid var(--action-hover);
+  box-shadow: 0 2px 6px rgba(12, 74, 155, 0.30);
+}
+#main-button:hover {
+  background-color: var(--action-hover);
+  border-color: var(--action-active);
+  box-shadow: 0 3px 10px rgba(12, 74, 155, 0.35);
+}
+#main-button:active {
+  background-color: var(--action-active);
+  box-shadow: 0 1px 3px rgba(12, 74, 155, 0.30);
+}
+
+/* Вторичная кнопка */
+#copy-button {
+  --btn-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><rect x='9' y='9' width='11' height='11' rx='2'/><path d='M5 15V6a2 2 0 0 1 2-2h9'/></svg>");
+  flex: 1 1 10rem;
+  color: var(--action-color);
+  background-color: #ffffff;
+  border: 1.5px solid var(--action-color);
+  box-shadow: none;
+}
+#copy-button:hover {
+  color: var(--action-hover);
+  background-color: color-mix(in srgb, var(--action-color) 8%, white);
+  border-color: var(--action-hover);
+}
+#copy-button:active {
+  background-color: color-mix(in srgb, var(--action-color) 16%, white);
+}
+
+/* Фокус в цвет кнопок */
+#main-button:focus-visible,
+#copy-button:focus-visible {
+  outline: 2px solid var(--action-color);
+  outline-offset: 3px;
+}
+
+/* Отключённое состояние остаётся из базового правила button:disabled */
+#main-button:disabled,
+#copy-button:disabled {
+  color: #64748b;
+  background-color: #e2e8f0;
+  border-color: var(--border-default);
+  box-shadow: none;
+}
