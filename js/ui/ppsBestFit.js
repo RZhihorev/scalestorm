@@ -84,8 +84,7 @@ export function initPpsBestFit() {
         html += '</span>';
 
         if (isPartial) {
-            html += '<span class="pps-best-fit__note">Строгое соответствие по всем вопросам необязательно: ' +
-                    'при неполном совпадении приоритет за клиническим суждением.</span>';
+            html += '<span class="pps-best-fit__note">При неполном совпадении приоритет за клиническим суждением.</span>';
         }
 
         output.innerHTML = html;
