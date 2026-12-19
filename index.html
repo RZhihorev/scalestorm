@@ -33,12 +33,16 @@
 
                     <dialog class="app-about-dialog" id="app-about-dialog"
                             aria-labelledby="app-about-title">
-                        <div class="app-about__content">
+                        <div class="app-about__content" tabindex="-1" autofocus>
                             <div class="app-about__head">
                                 <h2 id="app-about-title">О проекте</h2>
                                 <form method="dialog">
-                                    <button type="submit" class="app-about__close"
-                                            aria-label="Закрыть">×</button>
+                                    <button class="app-about__close" aria-label="Закрыть" title="Закрыть">
+                                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"
+                                            fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round">
+                                        <path d="M5 5L19 19M19 5L5 19"/>
+                                        </svg>
+                                    </button>
                                 </form>
                             </div>
 

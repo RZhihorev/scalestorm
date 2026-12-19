@@ -959,14 +959,43 @@ body:has(.app-about-dialog[open]) { overflow: hidden; }
 .app-about__head h2 { margin: 0; }
 .app-about__head form { margin: 0; }
 
-.app-about__close {
-  width: 36px;
-  height: 36px;
+.app-about__close,
+.app-about__close:hover,
+.app-about__close:active {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
   min-height: 0;
   padding: 0;
-  font-size: 1.5rem;
-  line-height: 1;
+  color: var(--text-secondary);
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  transform: none;
 }
+
+.app-about__close svg { display: block; }
+
+.app-about__close:hover {
+  color: var(--text-primary);
+  background-color: var(--background-input);
+  border-color: var(--border-default);
+}
+
+.app-about__close:active {
+  color: var(--accent-active);
+  background-color: var(--border-default);
+}
+
+.app-about__close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.app-about__content:focus { outline: none; }
 
 .app-about__list {
   display: grid;
