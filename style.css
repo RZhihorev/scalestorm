@@ -753,22 +753,34 @@ button:disabled,
 }
 
 .results-disclaimer {
+  position: relative;
   min-width: 0;
   margin: 0 0 20px;
-  padding: 16px 18px;
-  color: var(--text-secondary);
-  background-color: #f0f5fb;
-  border: 1px solid #cbd8e8;
-  border-left: 3px solid #8ba6c7;
+  padding: 16px 18px 16px 64px;
+  color: var(--text-primary);
+  background-color: #fffbeb;
+  border: 1px solid #fcd34d;
+  border-left: 5px solid #f59e0b;
   border-radius: 12px;
   box-shadow: var(--shadow-card);
   overflow-wrap: anywhere;
 }
 
+/* Жёлтый треугольник со знаком «!» */
+.disclaimer-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  transform: translateY(-50%);
+  filter: drop-shadow(0 1px 2px rgba(180, 83, 9, 0.35));
+}
+
 .results-disclaimer p {
   margin: 0;
-  font-size: 0.875rem;
-  line-height: 1.55;
+  font-size: 1.125rem;
+  line-height: 1.5;
 }
 
 /* ==========================================================
@@ -1289,7 +1301,7 @@ body:has(.app-about-dialog[open]) { overflow: hidden; }
   h1 { font-size: 1.625rem; }
   .input-panel { --panel-pad: 16px; }
 
-  .results-disclaimer { padding: 14px 16px; }
+  .results-disclaimer { padding: 14px 16px 14px 64px; }
 
   .app-header .app-header__title { font-size: 1.75rem; }
   .app-brand__icon { width: 36px; height: 36px; }
